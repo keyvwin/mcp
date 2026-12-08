@@ -3,22 +3,22 @@
 
 | Tool | What it answers | Price |
 |---|---|---|
-| `find_new_hires` | who joined these companies recently, with the employer they came from | $3.20 per 1,000 new hires |
-| `company_email_format` | how a company writes work emails (`first.last@`), from addresses on record; no address returned | $0.02 per domain with a confirmed pattern |
-| `find_lookalike_companies` | companies like these seeds (industry, country, size), with explicit `matchedOn` | $1.50 per 1,000 companies |
-| `find_decision_makers` | founders, C-level, VPs, directors at these domains | $3.20 per 1,000 people |
-| `find_email_by_linkedin_url` | the email on record for each LinkedIn profile URL | $8 per 1,000 profiles with an address |
-| `search_people` | people by title, seniority, country, employer; `count` and `market` modes are free | $0.95 per 1,000 rows |
+| `find_new_hires` | who joined these companies recently, with the employer they came from | $3.20 per 1,000 new hires, plus $3.60 per 1,000 work emails found (`includeEmails`, on by default) |
+| `find_work_email` | ranked work email candidates from a person's name and company domain; optional check of the best one | $8 per 1,000 people with candidates on Free and Starter, $7.20 on Scale, $6.40 on Business and up; the check is off by default and adds $6 per 1,000 on Free and Starter, $5.40 on Scale, $4.80 on Business and up |
+| `find_lookalike_companies` | companies like these seeds (industry, country, size), with explicit `matchedOn` | $1.50 per 1,000 companies on Free and Starter, $1.35 on Scale, $1.20 on Business and up |
+| `find_decision_makers` | founders, C-level, VPs, directors at these domains | $3.20 per 1,000 people, plus work emails where on record at $4.80 per 1,000 found on Free and Starter, $4.30 on Scale, $3.80 on Business and up (`includeEmails`, on by default) |
+| `find_email_by_linkedin_url` | the email on record for each LinkedIn profile URL | $10 per 1,000 addresses found on Free and Starter, $9 on Scale, $8 on Business and up |
+| `search_people` | people by title, seniority, country, employer; `count` and `market` modes are free | $2 per 1,000 rows on Free and Starter, $1.80 on Scale, $1.40 on Business and up |
 
-Prices are read from the Store on 2026-10-10; the Pricing tab of each Actor is the authority. Every call takes `maxChargeUsd` (default $5): the run stops at the cap and only the rows already delivered are charged.
+Prices are read from the live Actor records on 2026-12-09; the Pricing tab of each Actor is the authority. Every call takes `maxChargeUsd` (default $5): the run stops at the cap and only the rows already delivered are charged.
 
 ## Install
 
-Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=b2bsearch) as `io.github.b2bsearch/mcp`.
+Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=keyvwin) as `io.github.keyvwin/mcp`
 
 You need an [Apify account](https://apify.com) and a token from Console → Settings → Integrations.
 
-**Claude Desktop, one click**: download `b2bsearch-mcp-0.1.3.mcpb` from the [latest release](https://github.com/keyvwin/mcp/releases/latest), open it with Claude Desktop (Settings → Extensions), paste your Apify token when asked.
+**Claude Desktop, one click**: download `b2bsearch-mcp-0.1.4.mcpb` from the [latest release](https://github.com/keyvwin/mcp/releases/latest), open it with Claude Desktop (Settings → Extensions), paste your Apify token when asked.
 
 **Claude Code**
 
@@ -45,7 +45,7 @@ claude mcp add --scope user b2bsearch -e APIFY_TOKEN=<your token> -- npx -y @b2b
 **No install**: the same six Actors through the Apify hosted MCP server, with Apify's generic run tools instead of the task-named ones above. Clients with OAuth (Claude, Cursor, VS Code) sign in to Apify; others pass the token as a Bearer header.
 
 ```
-https://mcp.apify.com/?tools=b2bsearch/new-hires-finder,b2bsearch/company-email-format-finder,b2bsearch/lookalike-company-finder,b2bsearch/domain-to-decision-makers,b2bsearch/linkedin-email-finder,b2bsearch/people-database-search
+https://mcp.apify.com/?tools=b2bsearch/new-hires-finder,b2bsearch/work-email-finder,b2bsearch/lookalike-company-finder,b2bsearch/domain-to-decision-makers,b2bsearch/linkedin-email-finder,b2bsearch/people-database-search
 ```
 
 ### Free Apify plan
@@ -81,8 +81,8 @@ Every row carries `_status`. `found` rows are the paid results; everything else 
 
 ## Workflows these tools are built for
 
-- **Account signals**: `find_new_hires` on a list of target accounts every week; match `previousCompany` against your customers for warm introductions; `find_email_by_linkedin_url` for the people you choose.
-- **Email format before guessing**: `company_email_format` on your domain list; build addresses only where `agreement ≥ 0.8`; use `find_email_by_linkedin_url` for the rest.
+- **Account signals**: `find_new_hires` on a list of target accounts every week; match `previousCompany` against your customers for warm introductions; emails come with the rows, or `find_email_by_linkedin_url` for the people you choose.
+- **Emails from names**: `find_decision_makers` or `search_people` for the people, `find_work_email` for anyone known only by name and domain, `find_email_by_linkedin_url` when you have the profile URL.
 - **ICP expansion**: `find_lookalike_companies` from your 10 best customers → `find_decision_makers` on the result → emails.
 - **A list from a description**: `search_people` with `mode: "count"`, narrow, then `mode: "people"`.
 
@@ -104,7 +104,7 @@ The author of this server owns the Actors it calls. They are pay-per-event Actor
 ```bash
 npm install
 npm run build
-APIFY_TOKEN=<token> npm run smoke   # lists tools, runs one $0.02 call and one free count
+APIFY_TOKEN=<token> npm run smoke   # lists tools, runs one cheap call and one free count
 ```
 
 Issues and requests: [github.com/keyvwin/mcp/issues](https://github.com/keyvwin/mcp/issues), or the Issues tab of the Actor on Apify.

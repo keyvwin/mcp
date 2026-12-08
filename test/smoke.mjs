@@ -7,15 +7,14 @@ const client = new Client({ name: 'smoke', version: '0' });
 await client.connect(new StdioClientTransport({ command: 'node', args: ['dist/index.js'], env: process.env }));
 const { tools } = await client.listTools();
 const names = tools.map((t) => t.name).sort();
-assert.deepEqual(names, ['company_email_format', 'find_decision_makers', 'find_email_by_linkedin_url', 'find_lookalike_companies', 'find_new_hires', 'search_people']);
+assert.deepEqual(names, ['find_decision_makers', 'find_email_by_linkedin_url', 'find_lookalike_companies', 'find_new_hires', 'find_work_email', 'search_people']);
 for (const t of tools) assert.ok(t.description.length <= 500, `${t.name} description too long for MCP clients`);
 
-const r = await client.callTool({ name: 'company_email_format', arguments: { domains: ['linear.app'], sampleLimit: 50, maxChargeUsd: 0.1 } });
+const r = await client.callTool({ name: 'find_work_email', arguments: { lookups: [{ domain: 'microsoft.com', full_name: 'Satya Nadella' }], maxChargeUsd: 0.1 } });
 const { summary, rows } = JSON.parse(r.content[0].text);
 assert.equal(summary.runStatus, 'SUCCEEDED');
 assert.equal(rows.length, 1);
-assert.ok(['found', 'weak_evidence'].includes(rows[0]._status), rows[0]._status);
-console.log('ok', summary.byStatus, rows[0].pattern, rows[0].confirmations);
+console.log('ok', summary.byStatus, rows[0]._status);
 
 const c = await client.callTool({ name: 'search_people', arguments: { mode: 'count', countries: ['gb'], titleKeywords: ['vp sales'] } });
 const cr = JSON.parse(c.content[0].text);

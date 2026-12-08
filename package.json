@@ -1,7 +1,7 @@
 {
   "name": "@b2bsearch/mcp",
-  "version": "0.1.3",
-  "description": "MCP server for B2B contact enrichment and account signals: new hires, company email format, lookalike companies, decision makers, emails by LinkedIn URL and ICP people search, backed by the b2bsearch Actors on Apify (pay per result, no scraping).",
+  "version": "0.1.4",
+  "description": "MCP server for B2B contact enrichment and account signals: new hires, work email by name and domain, lookalike companies, decision makers, emails by LinkedIn URL and ICP people search, backed by the b2bsearch Actors on Apify (pay per result, no scraping).",
   "type": "module",
   "bin": {
     "b2bsearch-mcp": "dist/index.js"
@@ -25,7 +25,7 @@
     "lead-generation",
     "contact-enrichment",
     "new-hires",
-    "email-format",
+    "email-finder",
     "lookalike-companies",
     "decision-makers",
     "people-search"
