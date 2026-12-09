@@ -110,6 +110,17 @@ APIFY_TOKEN=<token> npm run smoke   # lists tools, runs one cheap call and one f
 
 Issues and requests: [github.com/keyvwin/mcp/issues](https://github.com/keyvwin/mcp/issues), or the Issues tab of the Actor on Apify.
 
+<!-- actor-links:start -->
+## Apify Actors used here
+
+- [LinkedIn New Hires & Job Change Monitor](https://apify.com/b2bsearch/new-hires-finder)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [Lookalike Company Finder](https://apify.com/b2bsearch/lookalike-company-finder)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+- [LinkedIn People Search Scraper](https://apify.com/b2bsearch/people-database-search)
+<!-- actor-links:end -->
+
 ## License
 
 [MIT](LICENSE)
