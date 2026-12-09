@@ -1,5 +1,6 @@
 # b2bsearch MCP server
 
+[![b2bsearch MCP server on Glama](https://glama.ai/mcp/servers/keyvwin/mcp/badges/score.svg)](https://glama.ai/mcp/servers/keyvwin/mcp)
 
 | Tool | What it answers | Price |
 |---|---|---|
