@@ -17,7 +17,7 @@ Prices are read from the live Actor records on 2026-12-09; the Pricing tab of ea
 
 Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=keyvwin) as `io.github.keyvwin/mcp`
 
-You need an [Apify account](https://apify.com) and a token from Console → Settings → Integrations.
+You need an [Apify account](https://apify.com/b2bsearch) and a token from Console → Settings → Integrations.
 
 **Claude Desktop, one click**: download `b2bsearch-mcp-0.1.4.mcpb` from the [latest release](https://github.com/keyvwin/mcp/releases/latest), open it with Claude Desktop (Settings → Extensions), paste your Apify token when asked.
 
