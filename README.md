@@ -1,6 +1,8 @@
 # b2bsearch MCP server
 
 [![b2bsearch MCP server on Glama](https://glama.ai/mcp/servers/keyvwin/mcp/badges/score.svg)](https://glama.ai/mcp/servers/keyvwin/mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-keyvwin-mcp-ca5dff25/badge.svg)](https://www.tensorblock.co/mcp/servers/github-keyvwin-mcp-ca5dff25)
+
 
 | Tool | What it answers | Price |
 |---|---|---|
